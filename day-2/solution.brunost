@@ -1,0 +1,44 @@
+#!/usr/bin/env brunost
+
+bruk matte
+bruk liste
+bruk terminal
+bruk fil
+bruk streng
+
+open inndata er ""
+prøv {
+    inndata er terminal.argument(0)
+} fang (feil) {
+    inndata er "input.txt"
+}
+    
+låst innhald er streng.trim(fil.les(inndata))
+
+terminal.skriv("Leste " + streng.lengd(innhald) + " bytes frå " + inndata)
+
+låst rekke er ["r", "o", "y", "g", "b", "v"]
+låst rekkeStorleik er liste.lengd(rekke)
+open teljar er 0
+open tilbakelagtStrekke er 0
+
+forKvart instruksjon i streng.del(innhald, "") {
+    låst noverande er liste.hent(rekke, matte.modulus(teljar, rekkeStorleik))
+    open neste er teljar + 1
+    open skritt er 1
+
+    terminal.skriv(noverande + " " + instruksjon)
+    medan (ikkje liste.hent(rekke, matte.modulus(neste, rekkeStorleik)) erSameSom instruksjon) gjer {
+        terminal.skriv("Neste er " + liste.hent(rekke, matte.modulus(neste, rekkeStorleik)))
+        neste += 1
+        skritt += 1
+        viss (skritt erStørreEnn 5) gjer {
+            bryt
+        }
+    }
+    tilbakelagtStrekke += skritt
+    terminal.skriv(streng.format("Gjekk {skritt} skritt", {"skritt": skritt}))
+    teljar er neste
+}
+
+terminal.skriv("Gjekk totalt " + tilbakelagtStrekke + " skritt")
